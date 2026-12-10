@@ -958,6 +958,19 @@ html[data-vw=vault]{--lime:176,148,255;--lime2:112,82,224;--lime3:208,184,255}
 .cd.p-mus .cd-bot small.spt2{opacity:.75}
 .cd.p-mus .spt{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cd.p-mus .spt2{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.cd.p-mus .cd-bot{display:block!important;box-sizing:border-box;min-width:0}
+.spm{box-sizing:border-box;max-width:100%;display:flex;align-items:center;gap:10px;width:100%;padding:8px 8px 8px 8px;border-radius:20px;background:rgba(11,12,15,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.spk{width:40px;height:40px;border-radius:10px;flex:none;overflow:hidden;background:rgba(30,215,96,.5)}
+.spk img{width:100%;height:100%;object-fit:cover;display:block}
+.spq{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}
+.cd.p-mus .spm b.spt,.cd.p-mus .spm small.spt2{color:#fff!important;text-shadow:none;opacity:1}
+.cd.p-mus .spm small.spt2{color:rgba(255,255,255,.65)!important}
+.spq2{display:flex;align-items:center;gap:2px;flex:none}
+.spq3{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer}
+.spq3 svg{width:16px;height:16px}
+.spq3.sp-pp{background:rgb(var(--lime));color:#0B0C0F;width:38px;height:38px}
+@media(max-width:819px){.spk,.sp-pv,.sp-nx{display:none}.spm{padding:6px 6px 6px 12px}}
 </style>
 </head>
 <body>
@@ -1566,7 +1579,7 @@ function spPaint(){
   const h=spHtml();
   document.querySelectorAll('.spnp').forEach(e=>{if(e.__h!==h){e.innerHTML=h;e.__h=h;}});
   const n=SP.np,t=document.querySelector('.p-mus .cd-bot');
-  if(t){const x=n?'<b class="spt">'+esc(n.t)+'</b><small class="spt2">'+esc(n.a)+'</small>':'';if(t.__h!==x){t.innerHTML=x;t.__h=x;}}
+  if(t){const x=n?'<span class="spm"><span class="spk">'+(n.img?'<img src="'+esc(n.img)+'" alt="">':'')+'</span><span class="spq"><b class="spt">'+esc(n.t)+'</b><small class="spt2">'+esc(n.a)+'</small></span><span class="spq2"><span class="spq3 sp-pv" role="button" data-spc="prev">'+SPI.prev+'</span><span class="spq3 sp-pp" role="button" data-spc="toggle">'+(n.on?SPI.pause:SPI.play)+'</span><span class="spq3 sp-nx" role="button" data-spc="next">'+SPI.next+'</span></span></span>':'';if(t.__h!==x){t.innerHTML=x;t.__h=x;}}
 }
 async function spCtl(k){
   const n=SP.np;if(!n){toast('Abre Spotify y dale play');return;}
