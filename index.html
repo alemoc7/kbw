@@ -982,6 +982,18 @@ html[data-vw=vault]{--lime:176,148,255;--lime2:112,82,224;--lime3:208,184,255}
 .cd.p-mus.sp-on .spm b.spt{font-size:18px}
 .cd.p-mus.sp-on .spq3{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .cd.p-mus.sp-on .spq3.sp-pp{background:rgb(var(--lime))}
+
+/* ===== cómo se hace dentro de rutinas y timer ===== */
+.wb ol li .hwb{float:right;width:30px;height:30px;margin:-2px 0 0 10px;cursor:pointer}
+.wb ol li .hwb svg,.tlist li .hwb2 svg,.tnow .hwb3 svg{width:15px;height:15px}
+.tlist li .hwb2{width:34px;height:34px;flex:none;color:#fff;background:rgba(255,255,255,.1);cursor:pointer}
+.tnow .hwb3{display:inline-grid;vertical-align:middle;width:36px;height:36px;margin-left:12px;color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+#pl .tnow b{font-size:inherit}
+
+.wb ol li .hwt{cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.4);text-underline-offset:5px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
+.wb ol li .hwt:active{color:rgb(var(--c))}
+.tlist li b[data-hwn]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wb ol li{padding:3px 0}
 </style>
 </head>
 <body>
@@ -1416,9 +1428,52 @@ const EXL=[
 ['Butterfly Sit-Ups','bsit','abdominal mariposa','Acostado con las plantas de los pies juntas y las rodillas abiertas. Sube hasta sentarte y baja controlando. Vista de perfil simplificada.',0,1],
 ['Alternate Row','row2','remo alternado','En bisagra con una kettlebell en cada mano. Rema una hacia la costilla mientras la otra queda abajo y alterna.'],
 ['Goblet Squat','squatg','sentadilla goblet','Sujeta la kettlebell al pecho, codos pegados. Baja con la espalda recta lo más profundo que puedas y sube empujando el piso.'],
-['Squat Swing','sqswing','sentadilla con swing','Haz un swing y, cuando la kettlebell sube, baja a sentadilla con los brazos al frente. Sube y deja caer la kettlebell para el siguiente swing.',1]
+['Squat Swing','sqswing','sentadilla con swing','Haz un swing y, cuando la kettlebell sube, baja a sentadilla con los brazos al frente. Sube y deja caer la kettlebell para el siguiente swing.',1],
+['Devil burpee','devil','devil press','Con una kettlebell o mancuerna en cada mano, haz un burpee con las manos sobre ellas. Al subir, lleva las pesas del piso hasta arriba de la cabeza en un solo movimiento. Cadera potente, brazos extendidos al final.'],
+['DKB Rows','row2','remo con dos kettlebells','En bisagra con una kettlebell en cada mano. Rema las dos hacia las costillas al mismo tiempo, junta los omóplatos y baja controlado. Espalda recta, torso casi paralelo al piso.',1],
+['Goblet Front Side Raise (alt)','gobraise','elevaciones con kettlebell','Sostén la kettlebell en goblet. Levántala al frente a la altura del pecho, bájala y luego llévala a un lado. Alterna frente y lado sin balancear el torso.',1],
+['Gunslingers + 5 Rows','gunsl','zancada + remos','Haz las zancadas hacia atrás con la kettlebell colgando (gunslinger). Al terminar la serie, en bisagra haz 5 remos. Torso firme y espalda recta.',1],
+['In & Outs','inout','abre y cierra piernas','Sentado, apoyado en tus manos y con el torso inclinado atrás, abre las piernas y llévalas juntas hacia el pecho. Alterna sin que los pies toquen el piso. Abdomen firme.'],
+['KB Clean → Step Up','stepup','clean y subida a cajón','Haz un clean para llevar la kettlebell al rack y, sin soltarla, sube a la caja con un pie y luego el otro. Baja controlado y repite.',1],
+['KB Clean → Surrender','surrender','clean y surrender','Haz un clean al rack. Desde ahí, deja caer la rodilla de atrás hasta el piso y vuelve a ponerte de pie sin ayuda de las manos. Pecho arriba y la kettlebell pegada al cuerpo.',1],
+['KB Goblet Twist Thruster','thrusterg','thruster con giro','Con la kettlebell en goblet baja a una sentadilla. Al subir, empuja la kettlebell arriba de la cabeza y gira el torso hacia un lado. Regresa al centro y alterna lado.',1],
+['KB Gungslingers','gunsl','zancada con kettlebell','Parado con la kettlebell en una mano a un costado. Da un paso atrás hasta una zancada, con el brazo colgando y el torso erguido, y regresa. Alterna de lado.',1],
+['KB Gunslingers','gunsl','zancada con kettlebell','Parado con la kettlebell en una mano a un costado. Da un paso atrás hasta una zancada, con el brazo colgando y el torso erguido, y regresa. Alterna de lado.',1],
+['KB Knee Curls','curlknee','curl con rodilla','De pie con la kettlebell colgando. Sube la rodilla del mismo lado mientras haces el curl de bíceps, baja las dos al mismo tiempo y repite. Torso erguido, sin balancearte.'],
+['KB Plank Side Drag','plankdrag','plancha con arrastre','En plancha con la kettlebell a un lado. Pasa una mano por debajo y arrástrala al otro lado. Alterna sin girar la cadera. Pies abiertos para estabilizarte.'],
+['Plank Side Drag (alt)','plankdrag','plancha con arrastre','En plancha con la kettlebell a un lado. Pasa una mano por debajo y arrástrala al otro lado. Alterna sin girar la cadera. Pies abiertos para estabilizarte.'],
+['KB Rows','row1','remo con kettlebell','En bisagra, con la kettlebell colgando de una mano. Rema hacia la costilla, junta el omóplato y baja controlado. Espalda recta y cadera quieta.'],
+['Rows','row1','remo','En bisagra con el peso colgando. Rema hacia la costilla, junta el omóplato y baja controlado. Espalda recta y cadera quieta.'],
+['KB Squat Surrender','surrender','sentadilla y surrender','Haz una sentadilla con la kettlebell en goblet. Al subir, baja una rodilla al piso y vuelve a ponerte de pie sin usar las manos. Alterna de lado.',1],
+['KB Surrender','surrender','surrender','Con la kettlebell en el pecho, baja la rodilla de atrás al piso y levántate sin apoyar las manos. Pecho arriba. Alterna de lado.'],
+['Lateral Knee Tucks','lkt','rodilla lateral','En plancha, lleva una rodilla hacia el codo del mismo lado. Regresa y alterna. Cadera baja y abdomen firme.'],
+['Plate Swings → Squat','sqswing','swing con disco y sentadilla','Sostén el disco con las dos manos. Haz un swing de cadera hasta el pecho y, al bajar, hunde en una sentadilla. Repite fluido.',1],
+['Rotation Landmine','landrot','giro con landmine','De pie con la barra de landmine en las manos frente al pecho. Gira el torso y las caderas de un lado a otro, con los brazos extendidos y el abdomen firme.'],
+['Step up (costal)','stepup','subida lateral','Párate de lado a la caja. Sube con la pierna más cercana, lleva la otra rodilla arriba y baja controlado. Alterna lado.',1],
+['Trunk Twists','twist','giros de torso','De pie o sentado con el peso al pecho. Gira el torso a un lado y al otro, controlando el movimiento. La cadera se mantiene quieta.'],
+['Two-Hand Curl','curl','curl a dos manos','De pie con la kettlebell colgando, tómala con las dos manos. Sube hacia el pecho con codos pegados y baja controlado. Sin balancearte.'],
 ];
-const EXD={};EXL.forEach(e=>{if(e[1])EXD[normN(e[0])]={k:e[1],sub:e[2],how:e[3],approx:!!e[4],simple:!!(e[5]||PK[e[1]].simple)};});
+const TXL=[
+['Rest','','descanso','Respira profundo, toma agua y deja caer los hombros. Prepárate para la siguiente ronda.'],
+['BAG Rotation','giro con bulgarian bag','Con la bolsa sobre los hombros, gira el torso y las caderas a un lado y a otro. Pies firmes, abdomen apretado y movimiento controlado.'],
+['DKB March','marcha con dos kettlebells','Con una kettlebell en rack en cada mano, camina elevando las rodillas. Pecho arriba, abdomen firme y sin inclinarte hacia atrás.'],
+['Jumping Jacks','saltos abiertos','Desde de pie, salta abriendo piernas y brazos por encima de la cabeza. Regresa al centro y repite. Aterriza suave en la punta de los pies.'],
+['KB 8','figura de 8 con kettlebell','Con las piernas abiertas y una ligera flexión, pasa la kettlebell entre tus piernas dibujando un 8 de una mano a la otra. Espalda recta y movimiento fluido.'],
+['KB Bear Pull Through','arrastre en posición de oso','En posición de oso (rodillas a unos centímetros del piso), arrastra la kettlebell por debajo de ti de una mano a la otra. Cadera baja y espalda plana.'],
+['KB Deadbug','bicho muerto con kettlebell','Boca arriba, sostén la kettlebell con los brazos extendidos. Baja una pierna y el brazo contrario sin despegar la zona lumbar del piso. Alterna.'],
+['KB Plank Taps','toques en plancha','En plancha alta, toca la kettlebell a un lado con la mano contraria y regresa. Alterna. Cadera estable, pies abiertos.'],
+['KB Pull Through','jalón entre piernas','De espaldas a la kettlebell en el piso, tómala con ambas manos entre las piernas. Haz bisagra de cadera y llévala hacia atrás, y al subir extiende la cadera. Espalda recta.'],
+['KB Rotation Pullover','pullover con giro','Boca arriba o de pie con la kettlebell en las dos manos, llévala por encima de la cabeza y gira el torso al bajar hacia un lado. Alterna lado y controla la bajada.'],
+['KB Suitcases','maleta con kettlebell','De pie con la kettlebell colgando de un lado, como si cargaras una maleta. Camina o mantén la postura sin inclinarte, con el abdomen firme. Cambia de lado.'],
+['Knee to Elbow','rodilla al codo','De pie con el brazo detrás de la cabeza, lleva la rodilla al codo contrario girando el torso. Alterna lado con control.'],
+['Mountain Climbers','escaladores','En plancha alta, lleva una rodilla al pecho y cambia de pierna rápido. Cadera baja, hombros sobre las manos.'],
+['Plate Squat → Over Head Press','sentadilla y press con disco','Con el disco al pecho, baja a una sentadilla. Al subir, empuja el disco encima de la cabeza hasta extender los brazos. Baja controlado.'],
+['Plate Squat → Rotation High Knee','sentadilla y rodilla alta','Con el disco al pecho, baja a una sentadilla. Al subir, gira el torso hacia un lado y sube la rodilla contraria. Alterna.'],
+['Saltos de cuerda','salto de cuerda','Salta con los pies juntos, apenas separándolos del piso. Las muñecas hacen girar la cuerda y los codos quedan pegados al cuerpo.'],
+['Sprawls','sprawls','De pie, baja las manos al piso y lanza los pies hacia atrás hasta quedar en plancha con la cadera baja. Regresa los pies y ponte de pie. Es un burpee sin flexión ni salto.'],
+['Triceps Dips','fondos de tríceps','Apoya las manos en un banco detrás de ti, con las piernas al frente. Baja flexionando los codos hacia atrás y empuja para subir. Codos pegados y hombros lejos de las orejas.'],];
+const TXD={};TXL.forEach(e=>{TXD[normN(e[0])]={sub:e[1],how:e[2]};});
+const EXD={};EXL.forEach(e=>{if(e[1]&&PK[e[1]])EXD[normN(e[0])]={k:e[1],sub:e[2],how:e[3],approx:!!e[4],simple:!!(e[5]||PK[e[1]].simple)};});
 function normN(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'');}
 
 const rad=d=>d*Math.PI/180;
@@ -1506,22 +1561,25 @@ function startAnim(el,m,col){
 function moveFor(name){
   const e=EXD[normN(name)];
   if(e){const p=PK[e.k];return {kf:p.kf,arms:p.arms,imp:p.imp,sub:e.sub,how:e.how,approx:e.approx,simple:e.simple,kb:p.arms!=='none'};}
+  const tx=TXD[normN(name)];if(tx)return {txt:1,sub:tx.sub,how:tx.how};
   const k=moveKey(name),o=k?MOVES[k]:null;
   return o?{kf:[o.a,o.b],arms:o.kb?(ALT_OLD[k]?'alt':'one'):'none',sub:o.sub,how:o.how,kb:!!o.kb}:null;
 }
 const ALT_OLD={row:1,renegade:1};
 return {moveFor:moveFor,startAnim:startAnim,figure:figure};})();
 
+function hwOpen(raw){const n=exName(String(raw));for(const x of [n,n.replace(/\s*\(.*?\)\s*/g,' ').trim()]){if(x&&ANIM.moveFor(x)){openHow(x);return;}}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(n+' ejercicio cómo se hace'),'_blank');}
+const hwBtn=(raw,c)=>'<button class="how '+c+'" data-hwn="'+esc(raw)+'" aria-label="Ver cómo se hace">'+HOW+'</button>';
 function openHow(name){
   const old=$('#hsh');if(old)old.remove();
   const m=ANIM.moveFor(name);if(!m)return false;
   const g=grpOf(name),col='rgb('+(getComputedStyle(document.documentElement).getPropertyValue('--lime')||'176,148,255').trim()+')',calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(name+' ejercicio cómo se hace');
-  const dg=calm?'<div class="diag"><div class="pair"><div class="fig">'+ANIM.figure(m.kf[0],col,m.kb)+'<div class="cap">INICIO</div></div><span class="arw">→</span><div class="fig">'+ANIM.figure(m.kf[m.kf.length-1],col,m.kb)+'<div class="cap">FINAL</div></div></div></div>':'<div class="diag anim"><svg viewBox="0 0 260 210" width="100%" role="img" aria-label="Animación de '+esc(name)+'"></svg><div class="cap">INICIO</div></div>';
+  const dg=m.txt?'':calm?'<div class="diag"><div class="pair"><div class="fig">'+ANIM.figure(m.kf[0],col,m.kb)+'<div class="cap">INICIO</div></div><span class="arw">→</span><div class="fig">'+ANIM.figure(m.kf[m.kf.length-1],col,m.kb)+'<div class="cap">FINAL</div></div></div></div>':'<div class="diag anim"><svg viewBox="0 0 260 210" width="100%" role="img" aria-label="Animación de '+esc(name)+'"></svg><div class="cap">INICIO</div></div>';
   const d=document.createElement('div');d.id='hsh';d.className='msh';
   d.innerHTML='<div class="mscr" data-hclose></div><div class="mbox hbox"><i class="grip"></i><h3>'+esc(name)+'</h3>'+(m.sub?'<span class="hsub">'+esc(m.sub)+'</span>':'')+dg+'<h5>Cómo se hace</h5><p class="hw">'+esc(m.how)+'</p>'+((m.simple||m.approx)?'<p class="hn">Dibujo aproximado en vista de perfil: úsalo como guía del movimiento, no de la postura exacta.</p>':'')+'<a class="hyt" href="'+yt+'" target="_blank" rel="noopener">'+HOW+'Ver video en YouTube</a><button class="mx" data-hclose>Cerrar</button></div>';
   document.body.appendChild(d);
-  if(!calm)ANIM.startAnim(d,m,col);
+  if(!calm&&!m.txt)ANIM.startAnim(d,m,col);
   return true;
 }
 function vnorm(){document.querySelectorAll('.vgrid .cd-art svg').forEach(s=>{try{const b=s.getBBox();if(!b.width||!b.height)return;const q=3;s.setAttribute('viewBox',(b.x-q)+' '+(b.y-q)+' '+(b.width+2*q)+' '+(b.height+2*q));s.setAttribute('preserveAspectRatio','xMidYMid meet');}catch(e){}});}
@@ -1829,10 +1887,10 @@ function pUpd(){
     if(now===-1){R('#pnl').textContent='Rondas completadas';R('#pnx').innerHTML='<span class="tbig">'+P.round+'</span>';R('#pnn').textContent='Toca + Ronda al terminar cada una';}
     else if(now===-3){}
     else if(now===-2){R('#pnl').textContent='Reps de esta ronda';R('#pnx').innerHTML='<span class="tbig">'+c.scheme[Math.min(P.round,c.scheme.length-1)]+'</span>';R('#pnn').textContent=c.scheme.map((x,i)=>i===P.round?'['+x+']':x).join(' · ');}
-    else{if(t==='EMOM'){R('#pnl').textContent='';R('#pnx').innerHTML=esc(P.items[now].replace(/^Min \d+[^:]*:\s*/,''));}else{R('#pnl').textContent=pre;R('#pnx').innerHTML=fx(P.items[now]);}R('#pnn').textContent=nx;}
+    else{if(t==='EMOM'){R('#pnl').textContent='';R('#pnx').innerHTML=esc(P.items[now].replace(/^Min \d+[^:]*:\s*/,''))+hwBtn(P.items[now],'hwb3');}else{R('#pnl').textContent=pre;R('#pnx').innerHTML=fx(P.items[now])+hwBtn(P.items[now],'hwb3');}R('#pnn').textContent=nx;}
     const hd=t==='Intervalos'?c.w+' s trabajo · '+c.r+' s descanso · '+c.n+' rondas':t==='AMRAP'?'AMRAP · '+c.m+' min':t==='EMOM'?'EMOM · '+c.m+' min · 1 ejercicio por minuto':t==='Escalera'?'Escalera · '+c.scheme.join('-'):(c.n===1?'Una ronda':c.n+' rondas')+' · por tiempo';
     R('#tlh').textContent=hd;
-    R('#plist').innerHTML=P.items.map((it,i)=>{const tx=t==='Escalera'?rowT(i):it,dn=now>=0&&i<now&&(t!=='EMOM');return '<li class="'+(now===i?'cur':dn?'dn':'')+'"><span>'+(i+1)+'</span><b'+(tx.length>38?' class="lg"':'')+'>'+fx(tx)+'</b></li>';}).join('');
+    R('#plist').innerHTML=P.items.map((it,i)=>{const tx=t==='Escalera'?rowT(i):it,dn=now>=0&&i<now&&(t!=='EMOM');return '<li class="'+(now===i?'cur':dn?'dn':'')+'"><span>'+(i+1)+'</span><b'+(tx.length>38?' class="lg"':'')+' role="button" data-hwn="'+esc(tx)+'">'+fx(tx)+'</b></li>';}).join('');
     const cu=R('#plist .cur'),L=R('#tl');if(cu&&L&&L.scrollHeight>L.clientHeight)L.scrollTo({top:Math.max(0,cu.offsetTop-L.clientHeight/2+cu.offsetHeight/2),behavior:'smooth'});
   }
 }
@@ -1891,7 +1949,7 @@ function listHtml(cat){
   const items=shown.map((w,i)=>{
     const more=w.n>w.l.length?'<div class="more">+ '+(w.n-w.l.length)+' ejercicios más</div>':'';
     return '<article class="wi" style="--c:'+RGB[def.c]+';--i:'+i+'" data-w="'+esc(w.t)+'"><button class="wh" data-tog="'+esc(w.t)+'" aria-expanded="false"><div class="wt"><b>'+esc(w.t)+'</b><span><em class="ty">'+esc(w.ty)+'</em> · '+esc(w.d)+'</span></div><span class="pill">'+w.n+' ej.</span><span class="chev">'+I.chev+'</span></button>'+
-    '<div class="wb"><div><ol>'+w.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+more+'<div class="acts"><button class="go" data-start="'+esc(w.t)+'">▶ Empezar</button><button class="gh" data-edit="'+esc(w.t)+'">Editar</button></div></div></div></article>';
+    '<div class="wb"><div><ol>'+w.l.map(x=>'<li><span class="hwt" role="button" tabindex="0" data-hwn="'+esc(x)+'">'+esc(x)+'</span></li>').join('')+'</ol>'+more+'<div class="acts"><button class="go" data-start="'+esc(w.t)+'">▶ Empezar</button><button class="gh" data-edit="'+esc(w.t)+'">Editar</button></div></div></div></article>';
   }).join('');
   return '<div class="ph" style="--c:'+RGB[def.c]+'"><span class="dot"></span><h3>'+esc(cat)+'<i>.</i></h3><span>'+shown.length+' de '+ws.length+'</span></div><div class="chips">'+chips+'</div><div class="list">'+items+'</div>';
 }
@@ -1938,6 +1996,7 @@ document.addEventListener('click',e=>{
   const dk=e.target.closest('[data-dk]');if(dk){const v=dk.dataset.dk;if(v==='home'||v==='mine'||v==='vault'||v==='music'){S.view=v;S.phoneCat=null;render();}return;}
   const vt=e.target.closest('[data-vt]');if(vt){V.ty=vt.dataset.vt;document.querySelectorAll('[data-vt]').forEach(b=>b.classList.toggle('on',b===vt));vSync();return;}
   const sd=e.target.closest('[data-sd]');if(sd){const p=sd.dataset.sd.split(':'),f=VT[V.ty].find(x=>x.k===p[0]),v=V.v[V.ty];v[f.k]=clamp(v[f.k]+(+p[1])*f.st,f.min,f.max);if(V.ty==='Escalera'&&v.c>v.a)v.c=v.a;vSync();return;}
+  const hn=e.target.closest('[data-hwn]');if(hn){e.preventDefault();hwOpen(hn.dataset.hwn);return;}
   const hw=e.target.closest('[data-hw]');if(hw){const n=EXC[+hw.dataset.hw];if(n&&ANIM.moveFor(n)){e.preventDefault();openHow(n);}return;}
   if(e.target.closest('[data-hclose]')){const b=$('#hsh');if(b)b.remove();return;}
   if(e.target.closest('.how'))return;
