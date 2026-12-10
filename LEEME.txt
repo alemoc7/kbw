@@ -1,0 +1,2 @@
+KBW - app de workouts
+index.html, manifest.webmanifest, sw.js y los 3 iconos (png) van todos juntos, sin carpetas.
