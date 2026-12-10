@@ -971,6 +971,17 @@ html[data-vw=vault]{--lime:176,148,255;--lime2:112,82,224;--lime3:208,184,255}
 .spq3 svg{width:16px;height:16px}
 .spq3.sp-pp{background:rgb(var(--lime));color:#0B0C0F;width:38px;height:38px}
 @media(max-width:819px){.spk,.sp-pv,.sp-nx{display:none}.spm{padding:6px 6px 6px 12px}}
+
+.cd.p-mus .spcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;pointer-events:none}
+.cd.p-mus.sp-on::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
+.cd.p-mus.sp-on .cd-art{display:none!important}
+.cd.p-mus.sp-on .cd-top,.cd.p-mus.sp-on .cd-bot{z-index:3}
+.cd.p-mus.sp-on .cd-lab{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.cd.p-mus.sp-on .spm{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+.cd.p-mus.sp-on .spk{display:none}
+.cd.p-mus.sp-on .spm b.spt{font-size:18px}
+.cd.p-mus.sp-on .spq3{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd.p-mus.sp-on .spq3.sp-pp{background:rgb(var(--lime))}
 </style>
 </head>
 <body>
@@ -1579,6 +1590,10 @@ function spPaint(){
   const h=spHtml();
   document.querySelectorAll('.spnp').forEach(e=>{if(e.__h!==h){e.innerHTML=h;e.__h=h;}});
   const n=SP.np,t=document.querySelector('.p-mus .cd-bot');
+  const cd=document.querySelector('.cd.p-mus');
+  if(cd){const on=!!(n&&n.img);cd.classList.toggle('sp-on',on);let im=cd.querySelector('.spcov');
+    if(on){if(!im){im=document.createElement('img');im.className='spcov';im.alt='';cd.insertBefore(im,cd.firstChild);}if(im.getAttribute('src')!==n.img)im.src=n.img;}
+    else if(im)im.remove();}
   if(t){const x=n?'<span class="spm"><span class="spk">'+(n.img?'<img src="'+esc(n.img)+'" alt="">':'')+'</span><span class="spq"><b class="spt">'+esc(n.t)+'</b><small class="spt2">'+esc(n.a)+'</small></span><span class="spq2"><span class="spq3 sp-pv" role="button" data-spc="prev">'+SPI.prev+'</span><span class="spq3 sp-pp" role="button" data-spc="toggle">'+(n.on?SPI.pause:SPI.play)+'</span><span class="spq3 sp-nx" role="button" data-spc="next">'+SPI.next+'</span></span></span>':'';if(t.__h!==x){t.innerHTML=x;t.__h=x;}}
 }
 async function spCtl(k){
