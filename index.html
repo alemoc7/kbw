@@ -1391,6 +1391,16 @@ html[data-th] #app .cats .cd .cd-art{-webkit-mask-image:none!important;mask-imag
 @media(min-width:820px){html[data-th] #app .home{height:auto!important}
  html[data-th] #app .home .top{height:94px!important;flex:none!important;box-sizing:border-box}
  html[data-th] #app .home .bento.c{margin-top:0!important;flex:none!important;min-height:0!important;height:var(--ch,calc(100*var(--vh,1dvh) - 227px))!important}}
+
+/* ===== v6.3 intervalos: solo nombre grande + reiniciar ===== */
+#pl.t-Intervalos:not(.isrdy) .tnow{justify-content:center!important;padding:18px 24px!important}
+#pl.t-Intervalos:not(.isrdy) .tnow b{font-size:calc(var(--nf,1)*clamp(34px,10vw,56px))!important;line-height:1.05;text-align:center;margin:0!important;-webkit-line-clamp:4!important}
+@media(min-width:820px){
+ #pl.t-Intervalos:not(.isrdy) .tnow b{font-size:calc(var(--nf,1)*clamp(56px,7.4vw,112px))!important}
+ #pl.t-Intervalos:not(.isrdy) .tring{width:min(100%,340px,calc(calc(100*var(--vh,1dvh)) - 430px))!important;min-width:200px}
+}
+@media(min-width:820px) and (max-height:800px){#pl.t-Intervalos:not(.isrdy) .tnow b{font-size:calc(var(--nf,1)*clamp(46px,6vw,84px))!important}#pl.t-Intervalos:not(.isrdy) .tring{width:min(100%,280px,calc(calc(100*var(--vh,1dvh)) - 430px))!important}}
+#pl.t-Intervalos .tnow small:empty{display:none}
 </style>
 </head>
 <body>
@@ -2509,7 +2519,7 @@ function pDraw(){
   let ctl;
   if(rdy)ctl='<div class="tpre">'+[[0,'Sin prep'],[7,'7 s'],[10,'10 s']].map(a=>'<button class="ch'+(P.pre===a[0]?' on':'')+'" data-t="pre" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><button class="tbtn tgo tbig" data-t="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Empezar</button>';
   else{
-    const side=(P.type==='Escalera')?'<button class="tbtn sd" data-t="round">+ Ronda</button>':'<span></span>';
+    const side=(P.type==='Escalera')?'<button class="tbtn sd" data-t="round">+ Ronda</button>':(P.type==='Intervalos')?'<button class="tbtn rd" data-t="rst" aria-label="Reiniciar el tiempo de este ejercicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button>':'<span></span>';
     ctl='<button class="tbtn rd" data-t="end" aria-label="Terminar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg></button><button class="tbtn pa" data-t="pause" id="ppa" aria-label="Pausa"></button>'+side;
   }
   const adjH='<div class="tadj'+(P.type==='AMRAP'?' big':'')+'">'+(P.type==='AMRAP'?'<small>Tiempo de entrenamiento</small>':'')+'<div><button data-t="adj" data-v="-1">− 1 min</button><b id="padm"></b><button data-t="adj" data-v="1">+ 1 min</button></div></div>';
@@ -2530,7 +2540,7 @@ function pUpd(){
     let k=0;P.ph.forEach((_,i)=>{if(e>=P.starts[i])k=i;});const p=P.ph[k],pe=Math.min(p.d,e-P.starts[k]);
     tm=TF(Math.ceil(p.d-pe-.001));frac=pe/p.d;lb=p.k==='work'?'Trabajo':p.k==='rest'?'Descanso':'Entre rondas';
     col=p.k==='work'?P.wc:p.k==='rest'?'255 106 0':'58 134 255';
-    sb='Ronda '+(p.r+1)+' de '+c.n;
+    sb=(p.r+1)+' / '+c.n;
     if(p.k==='work'){now=p.i;nx='';}
     else{now=p.k==='rest'?p.i+1:0;pre='Sigue';nx='';}
     bar=Math.min(e,P.total)/P.total;bl=TF(Math.min(e,P.total))+' / '+TF(P.total);cnt=Math.ceil(p.d-pe-.001);
@@ -2560,9 +2570,9 @@ function pUpd(){
     if(now===-1){R('#pnl').textContent='Rondas completadas';R('#pnx').innerHTML='<span class="tbig">'+P.round+'</span>';R('#pnn').textContent='Toca + Ronda al terminar cada una';}
     else if(now===-3){}
     else if(now===-2){R('#pnl').textContent='Reps de esta ronda';R('#pnx').innerHTML='<span class="tbig">'+c.scheme[Math.min(P.round,c.scheme.length-1)]+'</span>';R('#pnn').textContent=c.scheme.map((x,i)=>i===P.round?'['+x+']':x).join(' · ');}
-    else{if(t==='EMOM'){R('#pnl').textContent='';R('#pnx').innerHTML=esc(P.items[now].replace(/^Min \d+[^:]*:\s*/,''))+hwBtn(P.items[now],'hwb3');}else{R('#pnl').textContent=pre;R('#pnx').innerHTML=fx(P.items[now])+hwBtn(P.items[now],'hwb3');}R('#pnn').textContent=nx;
+    else{if(t==='EMOM'){R('#pnl').textContent='';R('#pnx').innerHTML=esc(P.items[now].replace(/^Min \d+[^:]*:\s*/,''))+hwBtn(P.items[now],'hwb3');}else{R('#pnl').textContent=(t==='Intervalos'&&pre==='Ahora')?'':pre;R('#pnx').innerHTML=fx(P.items[now])+(t==='Intervalos'?'':hwBtn(P.items[now],'hwb3'));}R('#pnn').textContent=nx;
       const of=nw.querySelector('.tfg');if(of)of.remove();
-      if(t==='Intervalos'&&P.mode==='run'&&P.items[now]){try{const mv=ANIM.moveFor(P.items[now]);if(mv&&!mv.txt){const f=document.createElement('div');f.className='diag anim tfg';f.innerHTML='<svg viewBox="0 0 260 210" width="100%" aria-hidden="true"></svg><div class="cap"></div>';nw.insertBefore(f,R('#pnn'));ANIM.startAnim(nw,mv,'rgb('+P.wc.split(' ').join(',')+')','side');}}catch(er){}}
+      {const nl=(P.items[now]||'').replace(/^Min \d+[^:]*:\s*/,'').length;nw.style.setProperty('--nf',nl<=14?1:nl<=22?.78:nl<=32?.62:.5);}
     }
     const hd=t==='Intervalos'?c.w+' s trabajo · '+c.r+' s descanso · '+c.n+' rondas':t==='AMRAP'?'AMRAP · '+c.m+' min':t==='EMOM'?'EMOM · '+c.m+' min · 1 ejercicio por minuto':t==='Escalera'?'Escalera · '+c.scheme.join('-'):(c.n===1?'Una ronda':c.n+' rondas')+' · por tiempo';
     R('#tlh').textContent=hd;
@@ -2592,6 +2602,7 @@ document.addEventListener('click',e=>{
   if(v==='adj'){const m=P.cfg.m+(+a.dataset.v),e=pEl();if(m<1||m>120)return;if(P.mode==='run'&&m*60<=e+5){toast('Ese tiempo ya pasó');return;}P.cfg.m=m;P.total=m*60;pUpd();return;}
   if(v==='go'){unlockAudio();if(P.pre>0){P.mode='prep';P.pend=Date.now()+P.pre*1000;P.pl=P.pre;pDraw();}else pBegin();return;}
   if(v==='pause'){if(P.running){P.acc+=Date.now()-P.t0;P.running=false;}else{P.t0=Date.now();P.running=true;}pUpd();$('#pl').classList.toggle('paused',!P.running);return;}
+  if(v==='rst'){if(P.mode==='run'&&P.ph){const e=pEl();let k=0;P.ph.forEach((_,i)=>{if(e>=P.starts[i])k=i;});P.acc=P.starts[k]*1000;P.t0=Date.now();pUpd();toast('Tiempo reiniciado');}return;}
   if(v==='end'){if(P.mode==='run')pFinish();else pClose();return;}
   if(v==='again'){const sp={title:P.title,type:P.type,items:P.items,cfg:P.cfg};pClose();openTimer(sp);return;}
   if(v==='round'){if(P.type==='AMRAP'){P.round++;shortB();}else{P.round++;shortB();if(P.round>=P.cfg.scheme.length){pFinish();return;}}pUpd();return;}
